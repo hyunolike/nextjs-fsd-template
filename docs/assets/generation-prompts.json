@@ -1,0 +1,18 @@
+{
+  "mode": "built-in image_gen",
+  "createdFor": "hyunolike/nextjs-fsd-template",
+  "hero": {
+    "prompt": "Use case: stylized-concept. Asset type: polished GitHub README hero banner for the open-source 'Next.js FSD Template' developer starter. Create a wide landscape PNG image, EXACT canvas 1800 by 900 pixels (2:1). Art direction: adorable premium 3D clay / soft vinyl toy render, tiny friendly rounded cube-shaped coding robot with expressive dark dot eyes and a subtle smile, cream-white body with an indigo visor, assembling a neat modular tower of 5 floating rounded tiles representing clean software layers. Mint, cyan, soft lavender and rich indigo accents with warm ivory background. A tiny terminal slab and one small potted sprout support the modular programming theme, minimal and tasteful. Composition: robot and modular tower on RIGHT 55%, LEFT 45% reserved for very large, perfectly legible editorial typography. Text exactly and ONLY: headline on two lines 'Next.js' then 'FSD Template'; small subtitle 'Build with clear boundaries.' Large bold dark navy modern sans-serif type, visually balanced, no lorem ipsum. Tiny footer text 'APP ROUTER / FEATURE-SLICED DESIGN'. Soft studio daylight, gentle contact shadows, subtle material detail, crisp silhouettes, friendly yet professional, ample whitespace and generous safe margins, beautiful even when reduced to a thumbnail. Do not draw or invent technology brand logos; these will be added separately as exact SVG assets. No badges, no dashboards, no screenshots, no extra text, no watermark, no clutter. This is a static image with no audio or music.",
+    "sourceFile": "exec-9357613b-7035-45c1-bd89-f319136cacd7.png",
+    "output": "readme-hero.jpg",
+    "dimensions": [1774, 887]
+  },
+  "socialPreview": {
+    "prompt": "Use case: ads-marketing. Asset type: GitHub repository social-preview thumbnail. Edit the reference README hero into a dedicated compact social sharing card. Preserve the SAME cute cream-and-purple 3D coding robot identity, friendly face, soft clay/vinyl material, modular pastel stack and warm ivory background. Output an EXACT 1280x640 pixel 2:1 landscape card. Make the robot and 5-layer modular tower slightly smaller and fully contained on the right with comfortable margins. On the left set very large precise bold dark navy text, exactly 'Next.js FSD' on first line and 'Template' on second line. A single smaller line below, exactly 'App Router + Feature-Sliced Design'. Remove the previous headline, slogan and footer; do not retain any other text. Clear hierarchy with large title legible at 320 pixels wide. Keep all essential text and objects at least70px from the canvas edges. Polished studio lighting, subtle shadows, calm cyan/mint/lavender color accents, professional developer-tool thumbnail with cute 3D warmth. No technology logos, no badges, no watermark, no screenshot panels, no extra words. Static image only, no music.",
+    "sourceFile": "exec-75003d65-584f-43b2-9b95-a293fc018804.png",
+    "output": "social-preview.jpg",
+    "dimensions": [1774, 887],
+    "derivedFrom": "hero generation"
+  },
+  "delivery": "JPEG encoding for delivery; composition and aspect ratio preserved, no cropping or redrawing."
+}

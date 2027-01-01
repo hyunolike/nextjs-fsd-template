@@ -1,8 +1,26 @@
-# Next.js FSD Template
+<p align="center">
+  <img src="docs/assets/readme-hero.jpg" width="960" alt="Next.js FSD Template — a friendly 3D coding robot assembling modular software layers" />
+</p>
 
 [![CI](https://github.com/hyunolike/nextjs-fsd-template/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/hyunolike/nextjs-fsd-template/actions/workflows/ci.yml)
 
 Next.js 16 App Router with Feature-Sliced Design, a server-rendered todo demo, verified session bootstrap and executable architecture boundaries.
+
+<p align="center">
+  <img src="docs/assets/stack/nextdotjs.svg" width="136" height="44" alt="Next.js" />
+  <img src="docs/assets/stack/react.svg" width="136" height="44" alt="React" />
+  <img src="docs/assets/stack/typescript.svg" width="136" height="44" alt="TypeScript" />
+  <img src="docs/assets/stack/tailwindcss.svg" width="136" height="44" alt="Tailwind CSS" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/stack/reactquery.svg" width="136" height="44" alt="TanStack Query" />
+  <img src="docs/assets/stack/zod.svg" width="136" height="44" alt="Zod" />
+  <img src="docs/assets/stack/nodedotjs.svg" width="136" height="44" alt="Node.js" />
+  <img src="docs/assets/stack/pnpm.svg" width="136" height="44" alt="pnpm" />
+</p>
+
+<p align="center">Clear layers · Server-first data · Recoverable sessions</p>
 
 ## Start locally
 
@@ -61,6 +79,15 @@ pnpm audit             # direct and transitive dependency advisories
 Playwright uses port3179, creates its own server and never reuses a process already running there. Its demo environment is confined to the child build/server. Ordinary `pnpm build` stays demo-disabled. CI checks PRs and dev/main pushes; Dependabot targets dev weekly.
 
 Individual scripts: `typecheck`, `lint`, `lint:fsd`, `format:check`, `test`, `test:watch`, `build`, `start`. `pnpm format` formats repository text files.
+
+<details>
+<summary>Repository thumbnail and artwork</summary>
+
+[Download the social preview thumbnail](docs/assets/social-preview.jpg) · [Artwork sources and prompts](docs/assets/README.md)
+
+<img src="docs/assets/social-preview.jpg" width="640" alt="Compact Next.js FSD Template sharing thumbnail with the matching 3D robot" />
+
+</details>
 
 ## References
 
