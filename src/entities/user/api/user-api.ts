@@ -1,10 +1,8 @@
 import { httpClient } from "@/shared/api";
-
-import type { User } from "../model/types";
-
+import { userSchema } from "../model/types";
 export const userApi = {
-  async fetchCurrentUser(): Promise<User> {
-    const { data } = await httpClient.get<User>("/auth/me");
-    return data;
+  async fetchCurrentUser(signal?: AbortSignal) {
+    const { data } = await httpClient.get("/auth/me", { signal });
+    return userSchema.parse(data);
   },
 };

@@ -1,5 +1,7 @@
-export interface User {
-  id: string;
-  email: string;
-  name: string;
-}
+import { z } from "zod";
+export const userSchema = z.object({
+  id: z.string(),
+  email: z.email(),
+  name: z.string(),
+});
+export type User = z.infer<typeof userSchema>;

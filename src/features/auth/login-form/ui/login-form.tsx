@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
+import { useSessionStore } from "@/entities/session";
 import { ApiError } from "@/shared/api";
 import { Button, Input, Label } from "@/shared/ui";
 
@@ -13,6 +14,8 @@ import { loginSchema, type LoginFormValues } from "../model/schema";
 export function LoginForm() {
   const router = useRouter();
   const loginMutation = useLoginMutation();
+  const status = useSessionStore((state) => state.status);
+  const available = status === "unauthenticated";
 
   const {
     register,
@@ -24,9 +27,13 @@ export function LoginForm() {
   });
 
   const onSubmit = handleSubmit((values) => {
-    loginMutation.mutate(values, {
-      onSuccess: () => router.push("/todos"),
-    });
+    if (!available || loginMutation.isPending) return;
+    loginMutation.mutate(
+      { ...values },
+      {
+        onSuccess: () => router.push("/todos"),
+      },
+    );
   });
 
   return (
@@ -37,10 +44,15 @@ export function LoginForm() {
           id="email"
           type="email"
           autoComplete="email"
+          disabled={!available || loginMutation.isPending}
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? "email-error" : undefined}
           {...register("email")}
         />
         {errors.email && (
-          <p className="text-xs text-red-600">{errors.email.message}</p>
+          <p id="email-error" role="alert" className="text-xs text-red-600">
+            {errors.email.message}
+          </p>
         )}
       </div>
 
@@ -50,22 +62,27 @@ export function LoginForm() {
           id="password"
           type="password"
           autoComplete="current-password"
+          disabled={!available || loginMutation.isPending}
+          aria-invalid={Boolean(errors.password)}
+          aria-describedby={errors.password ? "password-error" : undefined}
           {...register("password")}
         />
         {errors.password && (
-          <p className="text-xs text-red-600">{errors.password.message}</p>
+          <p id="password-error" role="alert" className="text-xs text-red-600">
+            {errors.password.message}
+          </p>
         )}
       </div>
 
       {loginMutation.isError && (
-        <p className="text-xs text-red-600">
+        <p role="alert" className="text-xs text-red-600">
           {loginMutation.error instanceof ApiError
             ? loginMutation.error.message
             : "Something went wrong. Please try again."}
         </p>
       )}
 
-      <Button type="submit" disabled={loginMutation.isPending}>
+      <Button type="submit" disabled={!available || loginMutation.isPending}>
         {loginMutation.isPending ? "Signing in..." : "Sign in"}
       </Button>
 
