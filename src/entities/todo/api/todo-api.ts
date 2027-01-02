@@ -1,21 +1,23 @@
+import { z } from "zod";
 import { httpClient } from "@/shared/api";
-
-import type { Todo } from "../model/types";
-
+import { todoSchema } from "../model/types";
 export const todoApi = {
-  async list(): Promise<Todo[]> {
-    const { data } = await httpClient.get<Todo[]>("/todos");
-    return data;
+  async list(signal?: AbortSignal) {
+    const { data } = await httpClient.get("/todos", { signal });
+    return z.array(todoSchema).parse(data);
   },
-  async create(title: string): Promise<Todo> {
-    const { data } = await httpClient.post<Todo>("/todos", { title });
-    return data;
+  async create(title: string) {
+    const { data } = await httpClient.post("/todos", { title });
+    return todoSchema.parse(data);
   },
-  async toggle(id: string, isDone: boolean): Promise<Todo> {
-    const { data } = await httpClient.patch<Todo>(`/todos/${id}`, { isDone });
-    return data;
+  async toggle(id: string, isDone: boolean) {
+    const { data } = await httpClient.patch(
+      `/todos/${encodeURIComponent(id)}`,
+      { isDone },
+    );
+    return todoSchema.parse(data);
   },
-  async remove(id: string): Promise<void> {
-    await httpClient.delete(`/todos/${id}`);
+  async remove(id: string) {
+    await httpClient.delete(`/todos/${encodeURIComponent(id)}`);
   },
 };

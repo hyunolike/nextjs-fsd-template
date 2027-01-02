@@ -3,8 +3,8 @@
 ## Adding a new slice
 
 1. Pick the lowest layer that fits: a new domain noun goes in `entities/`,
-   a new user action goes in `features/`, a new page-level composition goes
-   in `widgets/`. See [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) for the
+   a new user action goes in `features/`, a new page-level composition stays
+   in `_pages/`. See [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) for the
    full layer breakdown.
 2. Use the standard segments: `ui/`, `api/`, `model/`, `lib/` — only create
    the ones you need.
@@ -19,11 +19,7 @@ violations and public-API sidesteps that `eslint` won't.
 ## Before opening a PR
 
 ```bash
-pnpm typecheck
-pnpm lint
-pnpm lint:fsd
-pnpm test
-pnpm build
+pnpm check
 ```
 
 `pnpm test:e2e` is not part of the fast loop (it builds and boots the app),
@@ -53,3 +49,5 @@ When judging "is this good code", default to the four questions from
 
 If you're unsure whether a piece of code is good, that guide's Discussions
 are a good place to look for precedent.
+
+Use the Node version in .node-version. A route/auth change also requires pnpm test:e2e; this uses a dedicated port and disposable demo-only credentials. Update docs/features/ requirements and tests when behavior changes. Do not merge or deploy merely because a local check passed.

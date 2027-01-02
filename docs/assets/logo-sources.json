@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "nextdotjs",
+    "label": "Next.js",
+    "collectionVersion": "16.42.0",
+    "collectionLicense": "CC0-1.0",
+    "brandSource": "https://vercel.com/design/brands#next-js",
+    "guidelines": "https://vercel.com/design/brands#next-js",
+    "iconLicense": null,
+    "markModified": false,
+    "usage": "original path and brand color, placed in a project badge"
+  },
+  {
+    "slug": "react",
+    "label": "React",
+    "collectionVersion": "16.42.0",
+    "collectionLicense": "CC0-1.0",
+    "brandSource": "https://github.com/facebook/create-react-app/blob/282c03f9525fdf8061ffa1ec50dce89296d916bd/test/fixtures/relative-paths/src/logo.svg",
+    "guidelines": null,
+    "iconLicense": null,
+    "markModified": false,
+    "usage": "original path and brand color, placed in a project badge"
+  },
+  {
+    "slug": "typescript",
+    "label": "TypeScript",
+    "collectionVersion": "16.42.0",
+    "collectionLicense": "CC0-1.0",
+    "brandSource": "https://www.typescriptlang.org/branding",
+    "guidelines": "https://www.typescriptlang.org/branding",
+    "iconLicense": null,
+    "markModified": false,
+    "usage": "original path and brand color, placed in a project badge"
+  },
+  {
+    "slug": "tailwindcss",
+    "label": "Tailwind CSS",
+    "collectionVersion": "16.42.0",
+    "collectionLicense": "CC0-1.0",
+    "brandSource": "https://tailwindcss.com/brand",
+    "guidelines": "https://tailwindcss.com/brand",
+    "iconLicense": null,
+    "markModified": false,
+    "usage": "original path and brand color, placed in a project badge"
+  },
+  {
+    "slug": "reactquery",
+    "label": "TanStack Query",
+    "collectionVersion": "16.42.0",
+    "collectionLicense": "CC0-1.0",
+    "brandSource": "https://github.com/tannerlinsley/react-query/blob/9b5d18cd47a4c1454d6c8dd0f38280641c1dd5dd/docs/src/images/emblem-light.svg",
+    "guidelines": null,
+    "iconLicense": null,
+    "markModified": false,
+    "usage": "original path and brand color, placed in a project badge"
+  },
+  {
+    "slug": "zod",
+    "label": "Zod",
+    "collectionVersion": "16.42.0",
+    "collectionLicense": "CC0-1.0",
+    "brandSource": "https://github.com/colinhacks/zod/blob/ff89187172ac6aa4a6264592980d1628ee785242/logo/Logo%20White.ai",
+    "guidelines": null,
+    "iconLicense": {
+      "type": "MIT"
+    },
+    "markModified": false,
+    "usage": "original path and brand color, placed in a project badge"
+  },
+  {
+    "slug": "nodedotjs",
+    "label": "Node.js",
+    "collectionVersion": "16.42.0",
+    "collectionLicense": "CC0-1.0",
+    "brandSource": "https://nodejs.org/en/about/branding",
+    "guidelines": "https://nodejs.org/en/about/branding",
+    "iconLicense": null,
+    "markModified": false,
+    "usage": "original path and brand color, placed in a project badge"
+  },
+  {
+    "slug": "pnpm",
+    "label": "pnpm",
+    "collectionVersion": "16.42.0",
+    "collectionLicense": "CC0-1.0",
+    "brandSource": "https://pnpm.io/logos",
+    "guidelines": null,
+    "iconLicense": null,
+    "markModified": false,
+    "usage": "original path and brand color, placed in a project badge"
+  }
+]

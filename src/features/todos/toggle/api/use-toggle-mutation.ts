@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { tokenStorage } from "@/shared/lib";
 import { QUERY_KEYS } from "@/shared/config";
 import { todoApi, type Todo } from "@/entities/todo";
 
@@ -19,14 +20,18 @@ export function useToggleTodoMutation() {
         ),
       );
 
-      return { previous };
+      return { previous, generation: tokenStorage.generation() };
     },
     onError: (_error, _todo, context) => {
-      if (context?.previous) {
+      if (
+        context?.previous &&
+        context.generation === tokenStorage.generation()
+      ) {
         queryClient.setQueryData(QUERY_KEYS.todos, context.previous);
       }
     },
-    onSettled: () => {
+    onSettled: (_data, _error, _todo, context) => {
+      if (context?.generation !== tokenStorage.generation()) return;
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.todos });
     },
   });

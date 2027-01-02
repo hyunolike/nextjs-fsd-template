@@ -1,21 +1,31 @@
-import { ACCESS_TOKEN_STORAGE_KEY } from "@/shared/config";
-
-/**
- * Single source of truth for the access token on the client.
- * Kept in `shared` (not `entities/session`) so the low-level HTTP client
- * can read/write it without an upward FSD dependency.
- */
+let accessToken: string | null = null;
+let generation = 0;
+const listeners = new Set<() => void>();
+function advance() {
+  generation += 1;
+  for (const listener of listeners) listener();
+}
+/** Memory-only transport credentials. Generation changes invalidate earlier async work. */
 export const tokenStorage = {
-  get(): string | null {
-    if (typeof window === "undefined") return null;
-    return window.localStorage.getItem(ACCESS_TOKEN_STORAGE_KEY);
-  },
+  get: () => accessToken,
+  generation: () => generation,
   set(token: string) {
-    if (typeof window === "undefined") return;
-    window.localStorage.setItem(ACCESS_TOKEN_STORAGE_KEY, token);
+    accessToken = token;
+    advance();
   },
   clear() {
-    if (typeof window === "undefined") return;
-    window.localStorage.removeItem(ACCESS_TOKEN_STORAGE_KEY);
+    accessToken = null;
+    advance();
+  },
+  replace(token: string, expected: number) {
+    if (generation !== expected) return false;
+    accessToken = token;
+    return true;
+  },
+  subscribe(listener: () => void) {
+    listeners.add(listener);
+    return () => {
+      listeners.delete(listener);
+    };
   },
 };
